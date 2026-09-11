@@ -3,6 +3,7 @@ package br.com.zenon.fraud;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public class Main {
     void main() throws IOException {
@@ -17,5 +18,12 @@ public class Main {
         List<Transaction> transactions = ingest.read();
         IO.println("Quantidade de registros importados: " + transactions.size());
         transactions.stream().limit(10).forEach(IO::println);
+
+        IO.println("---------------------------------------------");
+
+        TransactionIngestor badList = new TransactionIngestor("data/paysim_with_bad_data.csv");
+        List<Transaction> badTransactions = badList.read();
+        IO.println("Quantidade de registros importados: " + badTransactions.size());
+        badTransactions.forEach(IO::println);
     }
 }
