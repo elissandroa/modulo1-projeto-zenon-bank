@@ -15,15 +15,27 @@ public class Main {
         IO.println(t2);
         IO.println("---------------------------------------------");
         TransactionIngestor ingest = new TransactionIngestor("data/transactions.csv");
-        List<Transaction> transactions = ingest.read();
+        List<Transaction> transactions = ingest.read(1000);
         IO.println("Quantidade de registros importados: " + transactions.size());
         transactions.stream().limit(10).forEach(IO::println);
 
         IO.println("---------------------------------------------");
 
         TransactionIngestor badList = new TransactionIngestor("data/paysim_with_bad_data.csv");
-        List<Transaction> badTransactions = badList.read();
+        List<Transaction> badTransactions = badList.read(1000);
         IO.println("Quantidade de registros importados: " + badTransactions.size());
         badTransactions.forEach(IO::println);
+
+        IO.println("---------------------------------------------");
+
+        FraudAnalyzer analyzer = new FraudAnalyzer();
+        IO.println("1. Total de fraudes: " + analyzer.listSize);
+        IO.println("2. Top 3 Fraudes de maior valor:");
+        analyzer.topMaxAmount(3).forEach(IO::println);
+        IO.println("3. Clientes Suspeitos:");
+        analyzer.topFraudSuspects(5).forEach(IO::println);
+        IO.println("4. Prejuízo Total: "+ analyzer.totalFrauds);
+        IO.println("5. Fraudes por tipo:");
+        analyzer.fraudCountByType.forEach((type, count) -> IO.println(" - "+type + ": " + count));
     }
 }

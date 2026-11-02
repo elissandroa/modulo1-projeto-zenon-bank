@@ -17,13 +17,13 @@ public class TransactionIngestor {
     public List<Transaction> transactions = new ArrayList<>();
 
 
-   public List<Transaction> read(){
+   public List<Transaction> read(int limit){
        Path path = Path.of(fileName);
        try{
            List<String> lines = Files.readAllLines(path);
            return lines.stream()
                    .skip(1)
-                   .limit(1000)
+                   .limit(limit)
                    .map(this::parseTransaction)
                    .filter(Optional::isPresent)
                    .map(Optional::get)
@@ -67,11 +67,11 @@ public class TransactionIngestor {
         if(fields[9].isEmpty() || fields[9].isBlank() || fields[9].equals("null")){
             throw new IllegalArgumentException("Is fraud must be a boolean value (true or false): " + fields[9]);
         }
-        Boolean isFraud = Boolean.parseBoolean(fields[9]);
+        Boolean isFraud = "1".equals(fields[9]);
         if(fields[10].isEmpty() || fields[10].isBlank() || fields[10].equals("null")){
             throw new IllegalArgumentException("isFlaggedFraud must be a boolean value (true or false): "+ fields[10]);
         }
-        Boolean isFlaggedFraud = Boolean.parseBoolean(fields[10]);
+        Boolean isFlaggedFraud = "1".equals(fields[10]);
             var transaction = new Transaction(step, type, amount, new TransactionCustomer(nameOrig, oldBalanceOrig, newBalanceOrig), new TransactionCustomer(nameDest, oldBalanceDest, newBalanceDest), isFraud, isFlaggedFraud);
             transactions.add(transaction);
             return Optional.of(transaction);
